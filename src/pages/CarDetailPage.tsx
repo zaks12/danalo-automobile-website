@@ -122,7 +122,7 @@ export default function CarDetailPage() {
                     className="w-full"
                   />
                   <a
-                    href={`tel:${siteConfig.contact.phone1}`}
+                    href={`tel:${siteConfig.contact.whatsapp}`}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-forest-900/20 px-6 py-3 text-sm font-semibold text-forest-950 transition-colors hover:bg-ivory-100"
                   >
                     <Phone className="h-5 w-5" />

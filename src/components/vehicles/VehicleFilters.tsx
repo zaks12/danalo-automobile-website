@@ -313,13 +313,13 @@ export default function VehicleFilters({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-forest-950/50"
             onClick={onMobileClose}
             aria-hidden="true"
           />
-          <div className="absolute left-0 top-0 h-full w-80 max-w-[85vw] overflow-y-auto bg-white p-6 shadow-xl">
+          <div className="absolute left-0 top-0 h-full w-80 max-w-[85vw] overflow-y-auto bg-ivory-50 p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-base font-bold text-[#101214]">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-forest-950">
                 <SlidersHorizontal className="h-4 w-4" />
                 Filters
               </h2>
