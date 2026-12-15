@@ -1,0 +1,293 @@
+import type { Vehicle, VehicleType } from '@/types/vehicle';
+
+export const vehicleTypeCategories: {
+  type: VehicleType;
+  label: string;
+  description: string;
+  image: string;
+  alt: string;
+}[] = [
+  {
+    type: 'SUV',
+    label: 'SUVs',
+    description: 'Spacious, versatile, and ready for any terrain.',
+    image:
+      'https://images.pexels.com/photos/17078606/pexels-photo-17078606.jpeg?auto=compress&cs=tinysrgb&w=800',
+    alt: 'SUV parked outdoors',
+  },
+  {
+    type: 'Sedan',
+    label: 'Sedans',
+    description: 'Comfortable and refined for everyday driving.',
+    image:
+      'https://images.pexels.com/photos/34562588/pexels-photo-34562588.jpeg?auto=compress&cs=tinysrgb&w=800',
+    alt: 'White sedan parked in the city',
+  },
+  {
+    type: 'Coupe',
+    label: 'Coupes',
+    description: 'Sleek two-door styling with sporty character.',
+    image:
+      'https://images.pexels.com/photos/17476943/pexels-photo-17476943.jpeg?auto=compress&cs=tinysrgb&w=800',
+    alt: 'Blue sports coupe',
+  },
+  {
+    type: 'Truck',
+    label: 'Trucks & Pickups',
+    description: 'Durable and capable for work and adventure.',
+    image:
+      'https://images.pexels.com/photos/7873720/pexels-photo-7873720.jpeg?auto=compress&cs=tinysrgb&w=800',
+    alt: 'Yellow pickup truck',
+  },
+  {
+    type: 'Hatchback',
+    label: 'Hatchbacks',
+    description: 'Compact, efficient, and easy to park.',
+    image:
+      'https://images.pexels.com/photos/27138933/pexels-photo-27138933.jpeg?auto=compress&cs=tinysrgb&w=800',
+    alt: 'Silver hatchback car parked in the sun',
+  },
+  {
+    type: 'Luxury',
+    label: 'Luxury Vehicles',
+    description: 'Premium comfort and refined craftsmanship.',
+    image:
+      'https://images.pexels.com/photos/12066299/pexels-photo-12066299.jpeg?auto=compress&cs=tinysrgb&w=800',
+    alt: 'Black luxury Mercedes-Benz',
+  },
+];
+
+export const vehicles: Vehicle[] = [
+  {
+    id: '1',
+    slug: 'mercedes-benz-gle-350-2020',
+    make: 'Mercedes-Benz',
+    model: 'GLE 350',
+    year: 2020,
+    price: 55000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'SUV',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2020 Mercedes-Benz GLE 350. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/01-mercedes-gle350-2020.jpeg',
+        alt: '2020 Mercedes-Benz GLE 350',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'SUV',
+  },
+  {
+    id: '2',
+    slug: 'toyota-camry-2019',
+    make: 'Toyota',
+    model: 'Camry',
+    year: 2019,
+    price: 22000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'Sedan',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2019 Toyota Camry. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/02-toyota-camry-2019.jpeg',
+        alt: '2019 Toyota Camry',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'Sedan',
+  },
+  {
+    id: '3',
+    slug: 'toyota-highlander-platinum-2023',
+    make: 'Toyota',
+    model: 'Highlander Platinum',
+    year: 2023,
+    price: 29000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'SUV',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2023 Toyota Highlander Platinum. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/03-toyota-highlander-platinum-2023.jpeg',
+        alt: '2023 Toyota Highlander Platinum',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'SUV',
+  },
+  {
+    id: '4',
+    slug: 'lexus-es-350-limited-2016',
+    make: 'Lexus',
+    model: 'ES 350 Limited',
+    year: 2016,
+    price: 24000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'Sedan',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2016 Lexus ES 350 Limited. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/04-lexus-es350-limited-2016.jpeg',
+        alt: '2016 Lexus ES 350 Limited',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'Luxury',
+  },
+  {
+    id: '5',
+    slug: 'mercedes-benz-gle-53-amg-2020',
+    make: 'Mercedes-Benz',
+    model: 'GLE 53 AMG',
+    year: 2020,
+    price: 100000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'SUV',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2020 Mercedes-Benz GLE 53 AMG. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/05-mercedes-gle53-amg-2020.jpeg',
+        alt: '2020 Mercedes-Benz GLE 53 AMG',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'SUV',
+  },
+  {
+    id: '6',
+    slug: 'toyota-highlander-limited-2018',
+    make: 'Toyota',
+    model: 'Highlander Limited',
+    year: 2018,
+    price: 29000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'SUV',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2018 Toyota Highlander Limited. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/06-toyota-highlander-limited-2018.jpeg',
+        alt: '2018 Toyota Highlander Limited',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'SUV',
+  },
+  {
+    id: '7',
+    slug: 'lexus-es-350-2014',
+    make: 'Lexus',
+    model: 'ES 350',
+    year: 2014,
+    price: 18500000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'Sedan',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2014 Lexus ES 350. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/07-lexus-es350-2014.jpeg',
+        alt: '2014 Lexus ES 350',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'Luxury',
+  },
+  {
+    id: '8',
+    slug: 'mercedes-benz-c450-2016',
+    make: 'Mercedes-Benz',
+    model: 'C450',
+    year: 2016,
+    price: 32000000,
+    mileage: 0,
+    transmission: 'Not specified',
+    fuelType: 'Not specified',
+    engineCapacity: 'Not specified',
+    bodyType: 'Sedan',
+    exteriorColor: 'Not specified',
+    interiorColor: 'Not specified',
+    condition: 'Not specified',
+    description:
+      '2016 Mercedes-Benz C450. Contact D’NERO BEST MOTORS LIMITED for pricing and further vehicle details.',
+    features: [],
+    images: [
+      {
+        src: '/images/vehicles/08-mercedes-benz-c450-2016.jpeg',
+        alt: '2016 Mercedes-Benz C450',
+      },
+    ],
+    featured: true,
+    latestArrival: true,
+    availability: 'Available',
+    type: 'Luxury',
+  },
+];
