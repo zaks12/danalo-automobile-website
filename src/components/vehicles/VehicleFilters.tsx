@@ -52,7 +52,7 @@ interface VehicleFiltersProps {
 const labelClass =
   'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500';
 const inputClass =
-  'w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-[#101214] focus:border-[#D6A52A] focus:outline-none focus:ring-1 focus:ring-[#D6A52A]';
+  'w-full rounded-md border border-forest-900/20 bg-ivory-50 px-3 py-2 text-sm text-forest-950 focus:border-bronze-500 focus:outline-none focus:ring-1 focus:ring-bronze-500';
 
 export default function VehicleFilters({
   filters,
@@ -284,7 +284,7 @@ export default function VehicleFilters({
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-forest-900/20 px-4 py-2 text-sm font-medium text-forest-900 transition-colors hover:bg-ivory-100"
           >
             <X className="h-4 w-4" />
             Clear Filters ({activeCount})
@@ -298,9 +298,9 @@ export default function VehicleFilters({
     <>
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">
-        <div className="sticky top-24 rounded-lg border border-gray-200 bg-white p-6">
+        <div className="sticky top-24 rounded-lg border border-forest-900/10 bg-ivory-50 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#101214]">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-forest-950">
               <SlidersHorizontal className="h-4 w-4" />
               Filters
             </h2>
@@ -327,7 +327,7 @@ export default function VehicleFilters({
                 type="button"
                 onClick={onMobileClose}
                 aria-label="Close filters"
-                className="rounded-md p-1.5 text-gray-500 hover:bg-gray-100"
+                className="rounded-md p-1.5 text-forest-900/60 hover:bg-ivory-200"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -35,7 +35,7 @@ export default function CarDetailPage() {
   const whatsappUrl = buildVehicleWhatsAppUrl(vehicle);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-ivory-200">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -47,13 +47,15 @@ export default function CarDetailPage() {
 
         <Link
           to="/cars"
-          className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-[#D6A52A]"
+          className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-forest-900/70 transition-colors hover:text-bronze-600"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Inventory
         </Link>
-        <p className="mb-6 rounded-md border border-[#E3B52A]/40 bg-[#FFFBEB] px-4 py-3 text-sm leading-relaxed text-[#5A4100]">
-          {siteConfig.inventoryNotice}
+        <p className="mb-6 rounded-md border border-bronze-300 bg-bronze-50 px-4 py-3 text-sm leading-relaxed text-bronze-800">
+          The vehicle images, prices, and specifications currently shown are
+          sample catalogue entries pending replacement with confirmed
+          Dan'alo Automobile inventory.
         </p>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
@@ -65,49 +67,49 @@ export default function CarDetailPage() {
           {/* Info panel - 2 cols on desktop */}
           <div className="lg:col-span-2">
             <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto space-y-4 lg:pr-1">
-              <div className="rounded-lg border border-gray-200 bg-white p-6">
+              <div className="rounded-lg border border-forest-900/10 bg-ivory-50 p-6">
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-[#F4E7C1] px-2.5 py-1 text-xs font-semibold text-[#D6A52A]">
+                  <span className="rounded bg-bronze-100 px-2.5 py-1 text-xs font-semibold text-bronze-800">
                     {vehicle.condition}
                   </span>
                   {vehicle.availability !== 'Available' && (
-                    <span className="rounded bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                    <span className="rounded bg-bronze-50 px-2.5 py-1 text-xs font-semibold text-bronze-700">
                       {vehicle.availability}
                     </span>
                   )}
                 </div>
 
-                <h1 className="mt-3 text-2xl font-bold text-[#181818] sm:text-3xl">
+                <h1 className="mt-3 font-display text-2xl font-semibold text-forest-950 sm:text-3xl">
                   {vehicle.make} {vehicle.model}
                 </h1>
-                <p className="mt-1 text-sm text-gray-500">{vehicle.year}</p>
+                <p className="mt-1 text-sm text-forest-900/60">{vehicle.year}</p>
 
-                <p className="mt-4 text-3xl font-bold text-[#181818]">
+                <p className="mt-4 font-display text-3xl font-semibold text-forest-950">
                   {formatPrice(vehicle.price)}
                 </p>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-gray-100 pt-5 text-sm">
+                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-forest-900/10 pt-5 text-sm">
                   <div>
-                    <p className="text-gray-500">Mileage</p>
-                    <p className="font-medium text-[#181818]">
+                    <p className="text-forest-900/60">Mileage</p>
+                    <p className="font-medium text-forest-950">
                       {formatMileage(vehicle.mileage)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-gray-500">Transmission</p>
-                    <p className="font-medium text-[#181818]">
+                    <p className="text-forest-900/60">Transmission</p>
+                    <p className="font-medium text-forest-950">
                       {vehicle.transmission}
                     </p>
                   </div>
                   <div>
-                    <p className="text-gray-500">Fuel Type</p>
-                    <p className="font-medium text-[#181818]">
+                    <p className="text-forest-900/60">Fuel Type</p>
+                    <p className="font-medium text-forest-950">
                       {vehicle.fuelType}
                     </p>
                   </div>
                   <div>
-                    <p className="text-gray-500">Body Type</p>
-                    <p className="font-medium text-[#181818]">
+                    <p className="text-forest-900/60">Body Type</p>
+                    <p className="font-medium text-forest-950">
                       {vehicle.bodyType}
                     </p>
                   </div>
@@ -121,51 +123,44 @@ export default function CarDetailPage() {
                   />
                   <a
                     href={`tel:${siteConfig.contact.phone1}`}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 px-6 py-3 text-sm font-semibold text-[#181818] transition-colors hover:bg-gray-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-forest-900/20 px-6 py-3 text-sm font-semibold text-forest-950 transition-colors hover:bg-ivory-100"
                   >
                     <Phone className="h-5 w-5" />
-                    Call {siteConfig.contact.phone1}
-                  </a>
-                  <a
-                    href={`tel:${siteConfig.contact.phone2}`}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 px-6 py-3 text-sm font-semibold text-[#181818] transition-colors hover:bg-gray-50"
-                  >
-                    <Phone className="h-5 w-5" />
-                    Call {siteConfig.contact.phone2}
+                    Call {siteConfig.contact.whatsappDisplay}
                   </a>
                 </div>
               </div>
 
               {/* Vehicle info summary */}
-              <div className="rounded-lg border border-gray-200 bg-white p-6">
-                <h2 className="flex items-center gap-2 text-base font-bold text-[#181818]">
-                  <Info className="h-4 w-4 text-[#D6A52A]" />
+              <div className="rounded-lg border border-forest-900/10 bg-ivory-50 p-6">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-forest-950">
+                  <Info className="h-4 w-4 text-bronze-600" />
                   Vehicle Summary
                 </h2>
                 <dl className="mt-3 space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <dt className="text-gray-500">Availability</dt>
-                    <dd className="font-medium text-[#181818]">
+                    <dt className="text-forest-900/60">Availability</dt>
+                    <dd className="font-medium text-forest-950">
                       {vehicle.availability}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-gray-500">Engine</dt>
-                    <dd className="font-medium text-[#181818]">
+                    <dt className="text-forest-900/60">Engine</dt>
+                    <dd className="font-medium text-forest-950">
                       {vehicle.engineCapacity}
                     </dd>
                   </div>
                   {vehicle.drivetrain && (
                     <div className="flex justify-between">
-                      <dt className="text-gray-500">Drivetrain</dt>
-                      <dd className="font-medium text-[#181818]">
+                      <dt className="text-forest-900/60">Drivetrain</dt>
+                      <dd className="font-medium text-forest-950">
                         {vehicle.drivetrain}
                       </dd>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <dt className="text-gray-500">Exterior</dt>
-                    <dd className="font-medium text-[#181818]">
+                    <dt className="text-forest-900/60">Exterior</dt>
+                    <dd className="font-medium text-forest-950">
                       {vehicle.exteriorColor}
                     </dd>
                   </div>
@@ -176,25 +171,25 @@ export default function CarDetailPage() {
         </div>
 
         {/* Description */}
-        <div className="mt-8 rounded-lg border border-gray-200 bg-white p-6 lg:p-8">
-          <h2 className="text-xl font-bold text-[#181818]">
+        <div className="mt-8 rounded-lg border border-forest-900/10 bg-ivory-50 p-6 lg:p-8">
+          <h2 className="font-display text-xl font-semibold text-forest-950">
             About This Vehicle
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-gray-600">
+          <p className="mt-4 text-base leading-relaxed text-forest-900/70">
             {vehicle.description}
           </p>
         </div>
 
         {/* Key Features */}
-        <div className="mt-8 rounded-lg border border-gray-200 bg-white p-6 lg:p-8">
-          <h2 className="text-xl font-bold text-[#181818]">Key Features</h2>
+        <div className="mt-8 rounded-lg border border-forest-900/10 bg-ivory-50 p-6 lg:p-8">
+          <h2 className="font-display text-xl font-semibold text-forest-950">Key Features</h2>
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {vehicle.features.map((feature) => (
               <li
                 key={feature}
-                className="flex items-center gap-2 text-sm text-gray-700"
+                className="flex items-center gap-2 text-sm text-forest-900/80"
               >
-                <Check className="h-4 w-4 shrink-0 text-[#D6A52A]" />
+                <Check className="h-4 w-4 shrink-0 text-bronze-600" />
                 {feature}
               </li>
             ))}
@@ -209,7 +204,7 @@ export default function CarDetailPage() {
         {/* Related Vehicles */}
         {relatedVehicles.length > 0 && (
           <div className="mt-12">
-            <h2 className="text-2xl font-bold text-[#181818]">
+            <h2 className="font-display text-2xl font-semibold text-forest-950">
               You May Also Like
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -222,13 +217,13 @@ export default function CarDetailPage() {
       </div>
 
       {/* Mobile sticky enquiry bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white/95 p-3 backdrop-blur lg:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-forest-900/10 bg-ivory-50/95 p-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-[#181818]">
+            <p className="truncate font-display text-sm font-semibold text-forest-950">
               {formatPrice(vehicle.price)}
             </p>
-            <p className="truncate text-xs text-gray-500">
+            <p className="truncate text-xs text-forest-900/60">
               {vehicle.make} {vehicle.model} {vehicle.year}
             </p>
           </div>

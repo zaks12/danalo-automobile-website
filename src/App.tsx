@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from 'react';
 import {
   BrowserRouter,
@@ -18,23 +17,23 @@ import AboutPage from '@/pages/AboutPage';
 import ContactPage from '@/pages/ContactPage';
 import NotFoundPage from '@/components/common/NotFoundPage';
 
-const SITE_URL = 'https://dneromotors.com.ng';
+const SITE_URL = typeof window !== 'undefined' ? window.location.origin : '';
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   '/': {
-    title: `${siteConfig.name} | Car Dealership in Abuja, Nigeria`,
+    title: `${siteConfig.name} | Premium Car Dealership in Abuja, Nigeria`,
     description:
-      'Looking to buy, sell or swap a car in Abuja? D’NERO BEST MOTORS LIMITED offers quality vehicles at Gwarinpa–Kubwa Expressway. Contact us today.',
+      'Your comfort is our commitment. Dan\'alo Automobile Ltd. offers quality vehicles in Katampe, Kubwa Express Road, Abuja. Enquire today.',
   },
   '/cars': {
     title: `Cars for Sale in Abuja | ${siteConfig.name}`,
     description:
-      'Browse available vehicles at D’NERO BEST MOTORS LIMITED in Abuja. Explore cars and contact us to enquire about buying, selling or swapping.',
+      `Browse available vehicles at ${siteConfig.fullName} in Abuja. Explore cars and contact us to enquire about buying, selling or swapping.`,
   },
   '/about': {
     title: `About Us | ${siteConfig.name}`,
     description:
-      `Learn about ${siteConfig.fullName}, an automotive dealership established in ${siteConfig.establishedYear} in Abuja, Nigeria.`,
+      `Learn about ${siteConfig.fullName}, an automobile dealership in Katampe, Abuja committed to comfort and quality service.`,
   },
   '/contact': {
     title: `Contact Us | ${siteConfig.name}`,
@@ -107,13 +106,12 @@ function PageMetaManager() {
         `${siteConfig.name} — ${siteConfig.tagline}`;
 
     const description = vehicle
-      ? `Explore the ${vehicle.year} ${vehicle.make} ${vehicle.model} priced at ${formattedPrice}. Contact D'NERO BEST MOTORS in Abuja for enquiries.`
+      ? `Explore the ${vehicle.year} ${vehicle.make} ${vehicle.model} priced at ${formattedPrice}. Contact ${siteConfig.fullName} in Abuja for enquiries.`
       : page?.description || siteConfig.description;
 
-    const imagePath =
-      vehicle?.images[0]?.src || siteConfig.logo;
-
-    const imageUrl = new URL(imagePath, SITE_URL).toString();
+    const ogImage = vehicle?.images[0]?.src
+      ? new URL(vehicle.images[0].src, SITE_URL).toString()
+      : '';
 
     // Browser title and standard SEO metadata
     document.title = title;
@@ -125,7 +123,7 @@ function PageMetaManager() {
     updateMetaTag('property', 'og:title', title);
     updateMetaTag('property', 'og:description', description);
     updateMetaTag('property', 'og:url', canonicalUrl);
-    updateMetaTag('property', 'og:image', imageUrl);
+    if (ogImage) updateMetaTag('property', 'og:image', ogImage);
     updateMetaTag(
       'property',
       'og:image:alt',
@@ -135,14 +133,10 @@ function PageMetaManager() {
     );
 
     // Twitter metadata
-    updateMetaTag(
-      'name',
-      'twitter:card',
-      'summary_large_image'
-    );
+    updateMetaTag('name', 'twitter:card', 'summary_large_image');
     updateMetaTag('name', 'twitter:title', title);
     updateMetaTag('name', 'twitter:description', description);
-    updateMetaTag('name', 'twitter:image', imageUrl);
+    if (ogImage) updateMetaTag('name', 'twitter:image', ogImage);
   }, [pathname]);
 
   return null;

@@ -27,16 +27,16 @@ export default function VehicleSpecifications({
   }
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6">
-      <h2 className="text-lg font-bold text-[#101214]">Specifications</h2>
+    <div className="rounded-lg border border-forest-900/10 bg-ivory-50 p-6">
+      <h2 className="font-display text-lg font-semibold text-forest-950">Specifications</h2>
       <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
         {specs.map((spec) => (
           <div
             key={spec.label}
-            className="flex items-center justify-between border-b border-gray-100 pb-2"
+            className="flex items-center justify-between border-b border-forest-900/10 pb-2"
           >
-            <dt className="text-sm text-gray-500">{spec.label}</dt>
-            <dd className="text-sm font-medium text-[#101214]">
+            <dt className="text-sm text-forest-900/60">{spec.label}</dt>
+            <dd className="text-sm font-medium text-forest-950">
               {spec.value}
             </dd>
           </div>

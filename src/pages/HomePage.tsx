@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { heroImage, interiorImage } from '@/data/vehicles';
 import { buildWhatsAppUrl } from '@/utils/format';
 import { getFeaturedVehicles, getLatestArrivals } from '@/data/vehicleHelpers';
 import { vehicleTypeCategories } from '@/data/vehicles';
@@ -25,7 +26,7 @@ const trustIndicators = [
   {
     icon: ShieldCheck,
     title: 'Carefully Selected Vehicles',
-    description: 'Every vehicle is chosen with quality and value in mind.',
+    description: 'Every vehicle is chosen with quality and your comfort in mind.',
   },
   {
     icon: Eye,
@@ -40,7 +41,7 @@ const trustIndicators = [
   {
     icon: Phone,
     title: 'Convenient Enquiries',
-    description: 'Reach us easily through WhatsApp, phone, or email.',
+    description: 'Reach us easily through WhatsApp or a quick phone call.',
   },
 ];
 
@@ -61,7 +62,7 @@ const whyChooseUs = [
     icon: Zap,
     title: 'Convenient Enquiries',
     description:
-      'WhatsApp, telephone, and email options make it simple to reach out and start a conversation about any vehicle.',
+      'WhatsApp and telephone options make it simple to reach out and start a conversation about any vehicle.',
   },
   {
     icon: Headset,
@@ -103,32 +104,37 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative flex min-h-[600px] items-center overflow-hidden bg-[#101010] lg:min-h-[700px]">
+      <section className="relative flex min-h-[600px] items-center overflow-hidden bg-forest-950 lg:min-h-[700px]">
         <img
-          src="https://images.pexels.com/photos/16510641/pexels-photo-16510641.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="Black SUV navigating a mountain road"
-          className="absolute inset-0 h-full w-full object-cover opacity-50"
+          src={heroImage.src}
+          alt={heroImage.alt}
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
           loading="eager"
           // @ts-expect-error fetchpriority is valid HTML but not in React types yet
           fetchpriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#101010] via-[#101010]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/80 to-transparent" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#D6A52A]">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-bronze-300">
               {siteConfig.tagline}
             </p>
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Buy, Sell, Swap and Drive with Confidence.
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight text-ivory-100 sm:text-5xl lg:text-6xl">
+              A refined way to find
+              <span className="block italic text-bronze-300">
+                your next vehicle.
+              </span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
-              D'NERO BEST MOTORS LIMITED makes every vehicle journey clearer, more convenient, and more dependable.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory-100/80">
+              {siteConfig.fullName} offers a curated selection of quality
+              vehicles in Abuja, with a buying experience built entirely
+              around your comfort.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
                 to="/cars"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#D6A52A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B87924] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A52A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-bronze-500 px-6 py-3 text-sm font-semibold text-ivory-50 transition-colors hover:bg-bronze-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-400 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
               >
                 Browse Available Cars
                 <ArrowRight className="h-4 w-4" />
@@ -141,82 +147,40 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      
-      </section>
-
-      {/* Featured Lexus Promotional Video */}
-      <section className="bg-[#101010] py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#D6A52A]">
-                Featured Vehicle
-              </p>
-
-              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
-                Experience the Lexus.
-                <span className="block text-[#D6A52A]">
-                  Discover the D'NERO Difference.
-                </span>
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-300">
-                Take a closer look at this Lexus featured by D'NERO BEST
-                MOTORS LIMITED. Discover quality, style and confidence
-                with every drive.
-              </p>
-            </div>
-
-            <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                className="block h-auto w-full"
-                aria-label="D'NERO Lexus promotional video"
-              >
-                <source
-                  src="/videos/dnero-lexus-promo.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support video playback.
-              </video>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Services and achievements */}
-
       <section className="relative z-10 -mt-8 pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-xl sm:grid-cols-3 sm:p-6">
+          <div className="grid grid-cols-1 gap-4 rounded-xl border border-forest-900/10 bg-ivory-50 p-4 shadow-xl sm:grid-cols-3 sm:p-6">
             {siteConfig.services.map((service) => (
               <Link
                 key={service.label}
                 to="/contact"
-                className="group rounded-lg border border-gray-100 p-5 transition-colors hover:border-[#C99A18] hover:bg-[#FFFBEB]"
+                className="group rounded-lg border border-transparent p-5 transition-colors hover:border-bronze-300 hover:bg-ivory-200"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A97800]">
-                  D'NERO SERVICE
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze-600">
+                  DAN'ALO SERVICE
                 </p>
-                <h2 className="mt-2 text-xl font-bold text-[#181818]">
+                <h2 className="mt-2 font-display text-xl font-semibold text-forest-950">
                   {service.label}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                <p className="mt-2 text-sm leading-relaxed text-forest-900/70">
                   {service.description}
                 </p>
-                <span className="mt-4 inline-flex text-sm font-semibold text-[#181818] transition-colors group-hover:text-[#A97800]">
+                <span className="mt-4 inline-flex items-center text-sm font-semibold text-forest-800 transition-colors group-hover:text-bronze-600">
                   Enquire now <ArrowRight className="ml-2 h-4 w-4" />
                 </span>
               </Link>
             ))}
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-4 rounded-xl bg-[#181818] px-6 py-5 text-center sm:px-10">
+          <div className="mt-4 grid grid-cols-2 gap-4 rounded-xl bg-forest-900 px-6 py-5 text-center sm:px-10">
             {siteConfig.achievements.map((achievement) => (
               <div key={achievement.label}>
-                <p className="text-3xl font-bold text-[#E3B52A] sm:text-4xl">{achievement.value}</p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-gray-300 sm:text-sm">
+                <p className="font-display text-2xl font-semibold text-bronze-300 sm:text-3xl">
+                  {achievement.value}
+                </p>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ivory-100/70 sm:text-sm">
                   {achievement.label}
                 </p>
               </div>
@@ -226,29 +190,42 @@ export default function HomePage() {
       </section>
 
       {/* Editorial introduction */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+      <section className="bg-ivory-100 py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+          <div className="overflow-hidden rounded-xl shadow-2xl">
+            <img
+              src={interiorImage.src}
+              alt={interiorImage.alt}
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#A97800]">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-bronze-600">
               Our Approach
             </p>
-            <h2 className="mt-4 max-w-md text-4xl font-bold leading-tight tracking-tight text-[#181818] sm:text-5xl">
-              DRIVEN BY TRUST. BUILT ON AUTOMOTIVE EXCELLENCE.
+            <h2 className="mt-4 max-w-md font-display text-4xl font-semibold leading-tight tracking-tight text-forest-950 sm:text-5xl">
+              Comfort is not a feature. It is our standard.
             </h2>
-          </div>
-          <div className="space-y-6 text-lg leading-relaxed text-gray-600 lg:pt-8">
-            <p>
-              {siteConfig.fullName} is an automobile company committed to making vehicle ownership and exchange more accessible. We specialise in buying, selling and swapping vehicles, connecting customers with opportunities to find their next car or make a valuable exchange.
-            </p>
-            <p>
-              Our philosophy is built around customer satisfaction, professionalism and creating a dependable experience throughout every vehicle transaction.
-            </p>
+            <div className="mt-6 space-y-6 text-lg leading-relaxed text-forest-900/80">
+              <p>
+                {siteConfig.fullName} is a registered automobile dealership in
+                Katampe, Abuja. We help customers buy, sell, and swap vehicles
+                with clear information, honest guidance, and a service
+                experience that puts your comfort first.
+              </p>
+              <p>
+                From your first enquiry to the moment you drive away, our team
+                is committed to making every step feel considered and
+                effortless.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Search Panel */}
-      <div className="relative z-10 bg-gray-50 pb-20">
+      <div className="relative z-10 bg-ivory-200 pb-20">
         <VehicleSearch />
 
         {/* Trust Indicators */}
@@ -257,13 +234,13 @@ export default function HomePage() {
             {trustIndicators.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col items-start gap-3 rounded-lg border border-gray-200 bg-white p-6"
+                className="flex flex-col items-start gap-3 rounded-lg border border-forest-900/10 bg-ivory-50 p-6"
               >
-                <item.icon className="h-8 w-8 text-[#D6A52A]" />
-                <h3 className="text-base font-semibold text-[#181818]">
+                <item.icon className="h-8 w-8 text-bronze-500" />
+                <h3 className="text-base font-semibold text-forest-950">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-gray-600">
+                <p className="text-sm leading-relaxed text-forest-900/70">
                   {item.description}
                 </p>
               </div>
@@ -280,7 +257,7 @@ export default function HomePage() {
               />
               <Link
                 to="/cars"
-                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#D6A52A] transition-colors hover:text-[#B87924]"
+                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-bronze-600 transition-colors hover:text-bronze-500"
               >
                 View All Vehicles
                 <ArrowRight className="h-4 w-4" />
@@ -314,12 +291,12 @@ export default function HomePage() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/90 via-[#101010]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/30 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="font-display text-xl font-semibold text-ivory-100">
                       {category.label}
                     </h3>
-                    <p className="mt-1 text-sm text-gray-300">
+                    <p className="mt-1 text-sm text-ivory-100/80">
                       {category.description}
                     </p>
                   </div>
@@ -331,25 +308,25 @@ export default function HomePage() {
       </div>
 
       {/* Why Choose Us */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-ivory-100 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Why D'NERO BEST"
+            eyebrow="Why Dan'alo"
             title="Why Choose Us?"
-            subtitle="We focus on making your vehicle search clear, convenient, and trustworthy."
+            subtitle="We focus on making your vehicle search clear, convenient, and comfortable."
             center
           />
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
             {whyChooseUs.map((item) => (
               <div key={item.title} className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4E7C1]">
-                  <item.icon className="h-6 w-6 text-[#D6A52A]" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-bronze-100">
+                  <item.icon className="h-6 w-6 text-bronze-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-[#181818]">
+                  <h3 className="text-lg font-semibold text-forest-950">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                  <p className="mt-2 text-sm leading-relaxed text-forest-900/70">
                     {item.description}
                   </p>
                 </div>
@@ -360,7 +337,7 @@ export default function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section className="bg-[#101010] py-16 lg:py-24">
+      <section className="bg-forest-950 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="The Process"
@@ -373,16 +350,16 @@ export default function HomePage() {
             {howItWorks.map((item) => (
               <div
                 key={item.step}
-                className="relative rounded-lg border border-white/10 bg-white/5 p-8"
+                className="relative rounded-lg border border-ivory-100/10 bg-ivory-100/5 p-8"
               >
-                <span className="text-4xl font-bold text-white/10">
+                <span className="font-display text-4xl font-semibold text-ivory-100/10">
                   {item.step}
                 </span>
-                <item.icon className="mt-4 h-8 w-8 text-[#D6A52A]" />
-                <h3 className="mt-4 text-lg font-semibold text-white">
+                <item.icon className="mt-4 h-8 w-8 text-bronze-300" />
+                <h3 className="mt-4 text-lg font-semibold text-ivory-100">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                <p className="mt-2 text-sm leading-relaxed text-ivory-100/60">
                   {item.description}
                 </p>
               </div>
@@ -392,7 +369,7 @@ export default function HomePage() {
       </section>
 
       {/* Latest Arrivals */}
-      <section className="bg-gray-50 py-16 lg:py-24">
+      <section className="bg-ivory-200 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Sample Inventory"
@@ -408,38 +385,26 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#181818] py-16 lg:py-24">
+      <section className="bg-forest-900 py-16 lg:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ivory-100 sm:text-4xl">
             Ready to Find Your Perfect Car?
           </h2>
-          <p className="mt-4 text-lg text-gray-300">
-            Explore our available vehicles or speak with our team about your next
-            purchase.
+          <p className="mt-4 text-lg text-ivory-100/80">
+            Explore our available vehicles or speak with our team about your
+            next purchase. Your comfort is our commitment.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
             <Link
               to="/cars"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#D6A52A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B87924]"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-bronze-500 px-6 py-3 text-sm font-semibold text-ivory-50 transition-colors hover:bg-bronze-400"
             >
               Browse Available Cars
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Sell Your Car
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Swap Your Car
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-ivory-100/30 px-6 py-3 text-sm font-semibold text-ivory-100 transition-colors hover:bg-ivory-100/10"
             >
               Contact Us
             </Link>

@@ -25,10 +25,10 @@ export default function VehicleGallery({ vehicle }: VehicleGalleryProps) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-      <div className="relative aspect-[16/10] bg-gray-100">
+      <div className="relative aspect-[16/10] bg-ivory-300">
         {imageError ? (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="text-sm text-gray-400">Image unavailable</span>
+            <span className="text-sm text-forest-900/50">Image unavailable</span>
           </div>
         ) : (
           <img
@@ -45,19 +45,19 @@ export default function VehicleGallery({ vehicle }: VehicleGalleryProps) {
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-md transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A52A]"
+              className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ivory-50/90 shadow-md transition-colors hover:bg-ivory-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
             >
-              <ChevronLeft className="h-5 w-5 text-[#101214]" />
+              <ChevronLeft className="h-5 w-5 text-forest-950" />
             </button>
             <button
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-md transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A52A]"
+              className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ivory-50/90 shadow-md transition-colors hover:bg-ivory-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
             >
-              <ChevronRight className="h-5 w-5 text-[#101214]" />
+              <ChevronRight className="h-5 w-5 text-forest-950" />
             </button>
-            <span className="absolute bottom-3 right-3 rounded bg-[#101010]/80 px-2.5 py-1 text-xs font-medium text-white">
+            <span className="absolute bottom-3 right-3 rounded bg-forest-950/80 px-2.5 py-1 text-xs font-medium text-ivory-100">
               {activeIndex + 1} / {images.length}
             </span>
           </>
@@ -78,8 +78,8 @@ export default function VehicleGallery({ vehicle }: VehicleGalleryProps) {
               aria-current={index === activeIndex}
               className={`relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-md border-2 transition-colors sm:w-24 ${
                 index === activeIndex
-                  ? 'border-[#D6A52A]'
-                  : 'border-transparent hover:border-gray-300'
+                  ? 'border-bronze-500'
+                  : 'border-transparent hover:border-forest-900/30'
               }`}
             >
               <img

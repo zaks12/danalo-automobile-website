@@ -26,18 +26,18 @@ export default function VehicleSearch() {
   };
 
   const selectClass =
-    'w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm text-[#181818] focus:border-[#D6A52A] focus:outline-none focus:ring-1 focus:ring-[#D6A52A]';
+    'w-full rounded-md border border-forest-900/20 bg-ivory-50 px-3 py-2.5 text-sm text-forest-950 focus:border-bronze-500 focus:outline-none focus:ring-1 focus:ring-bronze-500';
 
   return (
     <form
       onSubmit={handleSearch}
-      className="mx-auto -mt-12 max-w-5xl rounded-xl bg-white p-6 shadow-xl sm:p-8"
+      className="mx-auto -mt-12 max-w-5xl rounded-xl bg-ivory-50 p-6 shadow-xl sm:p-8"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <label
             htmlFor="search-make"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest-900/60"
           >
             Make
           </label>
@@ -59,7 +59,7 @@ export default function VehicleSearch() {
         <div>
           <label
             htmlFor="search-type"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest-900/60"
           >
             Vehicle Type
           </label>
@@ -81,7 +81,7 @@ export default function VehicleSearch() {
         <div>
           <label
             htmlFor="search-min-price"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest-900/60"
           >
             Min Price
           </label>
@@ -100,7 +100,7 @@ export default function VehicleSearch() {
         <div>
           <label
             htmlFor="search-max-price"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest-900/60"
           >
             Max Price
           </label>
@@ -119,7 +119,7 @@ export default function VehicleSearch() {
         <div className="flex items-end">
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#D6A52A] px-5 py-2.5 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#B87924] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A52A] focus-visible:ring-offset-2"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-forest-800 px-5 py-2.5 text-sm font-semibold text-ivory-100 transition-colors hover:bg-forest-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500 focus-visible:ring-offset-2"
           >
             <Search className="h-4 w-4" />
             Search

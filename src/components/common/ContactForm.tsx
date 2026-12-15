@@ -86,20 +86,20 @@ export default function ContactForm() {
   };
 
   const inputClass = (hasError?: string) =>
-    `w-full rounded-md border px-3 py-2.5 text-sm text-[#101214] focus:outline-none focus:ring-1 ${
+    `w-full rounded-md border px-3 py-2.5 text-sm text-forest-950 focus:outline-none focus:ring-1 ${
       hasError
         ? 'border-red-400 focus:border-red-400 focus:ring-red-400'
-        : 'border-gray-300 focus:border-[#D6A52A] focus:ring-[#D6A52A]'
+        : 'border-forest-900/20 focus:border-bronze-500 focus:ring-bronze-500'
     }`;
 
-  const labelClass = 'mb-1.5 block text-sm font-medium text-[#101214]';
+  const labelClass = 'mb-1.5 block text-sm font-medium text-forest-950';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div className="rounded-md border border-[#D6A52A]/30 bg-[#F4E7C1] p-4">
+      <div className="rounded-md border border-bronze-300 bg-bronze-50 p-4">
         <div className="flex gap-2">
-          <AlertCircle className="h-5 w-5 shrink-0 text-[#D6A52A]" />
-          <p className="text-sm text-[#5A4100]">
+          <AlertCircle className="h-5 w-5 shrink-0 text-bronze-600" />
+          <p className="text-sm text-bronze-800">
             Submitting this form opens WhatsApp with your details pre-filled so
             you can send your enquiry directly to our team.
           </p>
@@ -205,7 +205,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#D6A52A] px-6 py-3 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#B87924] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A52A] focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center gap-2 rounded-md bg-forest-800 px-6 py-3 text-sm font-semibold text-ivory-100 transition-colors hover:bg-forest-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500 focus-visible:ring-offset-2"
       >
         <Send className="h-4 w-4" />
         Send Enquiry
