@@ -1,4 +1,4 @@
-import { MessageCircle, MapPin, Clock } from 'lucide-react';
+import { MessageCircle, MapPin, Clock, Phone } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { buildWhatsAppUrl } from '@/utils/format';
 import ContactForm from '@/components/common/ContactForm';
@@ -55,6 +55,32 @@ export default function ContactPage() {
                   >
                     Start a chat
                   </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Telephone lines */}
+            <div className="rounded-lg border border-forest-900/10 bg-ivory-50 p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-forest-100">
+                  <Phone className="h-6 w-6 text-forest-700" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-forest-900/60">
+                    Telephone
+                  </h2>
+                  <ul className="mt-2 space-y-1.5">
+                    {siteConfig.contact.phones.map((phone) => (
+                      <li key={phone.tel}>
+                        <a
+                          href={`tel:${phone.tel}`}
+                          className="break-words text-sm font-medium text-forest-950 transition-colors hover:text-bronze-600"
+                        >
+                          {phone.display}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>

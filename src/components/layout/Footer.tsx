@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Mail, MessageCircle } from 'lucide-react';
+import { MapPin, Mail, MessageCircle, Phone } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { buildWhatsAppUrl } from '@/utils/format';
 
@@ -97,16 +97,25 @@ export default function Footer() {
                 <span>{siteConfig.location}</span>
               </li>
               <li className="flex items-center gap-2 text-sm">
-                <MessageCircle className="h-4 w-4 shrink-0 text-bronze-300" />
+                <Phone className="h-4 w-4 shrink-0 text-bronze-300" />
                 <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`tel:${siteConfig.contact.whatsapp}`}
                   className="transition-colors hover:text-ivory-100"
                 >
                   {siteConfig.contact.whatsappDisplay}
                 </a>
               </li>
+              {siteConfig.contact.phones.map((phone) => (
+                <li key={phone.tel} className="flex items-center gap-2 text-sm">
+                  <Phone className="h-4 w-4 shrink-0 text-bronze-300" />
+                  <a
+                    href={`tel:${phone.tel}`}
+                    className="transition-colors hover:text-ivory-100"
+                  >
+                    {phone.display}
+                  </a>
+                </li>
+              ))}
               <li className="pt-1">
                 <a
                   href={whatsappUrl}

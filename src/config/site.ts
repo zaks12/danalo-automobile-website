@@ -17,6 +17,11 @@ export const siteConfig = {
     whatsapp: '2347062077362',
     whatsappDisplay: '0706 207 7362',
     whatsappConfirmed: true,
+    phones: [
+      { display: '+234 803 848 4763', tel: '+2348038484763' },
+      { display: '+234 806 415 1758', tel: '+2348064151758' },
+      { display: '+234 805 112 4117', tel: '+2348051124117' },
+    ] as { display: string; tel: string }[],
   },
   services: [
     {
