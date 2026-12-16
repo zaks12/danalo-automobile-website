@@ -8,6 +8,7 @@ export const siteConfig = {
   establishedYear: 2024,
   rcNumber: '1710993',
   location: 'Katampe, Kubwa Express Road, Abuja, Nigeria',
+  socialPreviewImage: '/images/danalo-social-preview.jpg',
   currency: {
     symbol: '₦',
     code: 'NGN',

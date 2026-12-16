@@ -159,9 +159,20 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} {siteConfig.fullName}. All
               rights reserved. RC {siteConfig.rcNumber}.
             </p>
-            <p className="text-xs italic text-ivory-100/50">
-              {siteConfig.tagline}
-            </p>
+            <div className="flex flex-col items-center gap-1 text-xs text-ivory-100/50 sm:items-end">
+              <p className="italic">{siteConfig.tagline}</p>
+              <p>
+                Designed by{' '}
+                <a
+                  href="https://zarkode.com.ng/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ivory-100/70 transition-colors hover:text-bronze-300"
+                >
+                  Zarkode Digital Solutions
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>

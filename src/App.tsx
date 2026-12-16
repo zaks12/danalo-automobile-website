@@ -111,7 +111,7 @@ function PageMetaManager() {
 
     const ogImage = vehicle?.images[0]?.src
       ? new URL(vehicle.images[0].src, SITE_URL).toString()
-      : '';
+      : new URL(siteConfig.socialPreviewImage, SITE_URL).toString();
 
     // Browser title and standard SEO metadata
     document.title = title;
@@ -122,8 +122,7 @@ function PageMetaManager() {
     updateMetaTag('property', 'og:type', 'website');
     updateMetaTag('property', 'og:title', title);
     updateMetaTag('property', 'og:description', description);
-    updateMetaTag('property', 'og:url', canonicalUrl);
-    if (ogImage) updateMetaTag('property', 'og:image', ogImage);
+    updateMetaTag('property', 'og:image', ogImage);
     updateMetaTag(
       'property',
       'og:image:alt',
@@ -136,7 +135,7 @@ function PageMetaManager() {
     updateMetaTag('name', 'twitter:card', 'summary_large_image');
     updateMetaTag('name', 'twitter:title', title);
     updateMetaTag('name', 'twitter:description', description);
-    if (ogImage) updateMetaTag('name', 'twitter:image', ogImage);
+    updateMetaTag('name', 'twitter:image', ogImage);
   }, [pathname]);
 
   return null;
