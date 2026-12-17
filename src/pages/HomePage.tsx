@@ -15,8 +15,7 @@ import {
 import { siteConfig } from '@/config/site';
 import { heroImage, interiorImage } from '@/data/vehicles';
 import { buildWhatsAppUrl } from '@/utils/format';
-import { getFeaturedVehicles, getLatestArrivals } from '@/data/vehicleHelpers';
-import { vehicleTypeCategories } from '@/data/vehicles';
+import { getFeaturedVehicles } from '@/data/vehicleHelpers';
 import VehicleSearch from '@/components/vehicles/VehicleSearch';
 import VehicleCard from '@/components/vehicles/VehicleCard';
 import SectionHeading from '@/components/common/SectionHeading';
@@ -56,7 +55,7 @@ const whyChooseUs = [
     icon: ClipboardCheck,
     title: 'Clear Vehicle Information',
     description:
-      'Each listing includes detailed specifications, features, and photographs to help you make an informed decision.',
+      'Each listing includes clear photographs and a direct route to ask for confirmed vehicle information.',
   },
   {
     icon: Zap,
@@ -83,7 +82,7 @@ const howItWorks = [
     step: '02',
     icon: Scale,
     title: 'Compare',
-    description: 'Review vehicle specifications, prices, and features side by side.',
+    description: 'Review the available photographs and identify the references you want to discuss.',
   },
   {
     step: '03',
@@ -94,8 +93,7 @@ const howItWorks = [
 ];
 
 export default function HomePage() {
-  const featuredVehicles = getFeaturedVehicles(6);
-  const latestArrivals = getLatestArrivals(4);
+  const featuredVehicles = getFeaturedVehicles(15);
   const whatsappUrl = buildWhatsAppUrl(
     siteConfig.contact.whatsapp,
     `Hello, I would like to enquire about a vehicle at ${siteConfig.name}.`
@@ -251,9 +249,9 @@ export default function HomePage() {
           <div className="py-12">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
-                eyebrow="Featured"
-                title="Featured Vehicles"
-                subtitle="A selection of vehicles chosen for their quality, value, and appeal."
+                eyebrow="Current Catalogue"
+                title="Explore Our Vehicles"
+                subtitle="Browse the current photo catalogue and enquire about the references that interest you."
               />
               <Link
                 to="/cars"
@@ -270,41 +268,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Browse by Type */}
-          <div className="py-12">
-            <SectionHeading
-              eyebrow="Categories"
-              title="Browse by Vehicle Type"
-              subtitle="Find the right body style for your needs and preferences."
-              center
-            />
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {vehicleTypeCategories.map((category) => (
-                <Link
-                  key={category.type}
-                  to={`/cars?type=${category.type}`}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-lg"
-                >
-                  <img
-                    src={category.image}
-                    alt={category.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/30 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="font-display text-xl font-semibold text-ivory-100">
-                      {category.label}
-                    </h3>
-                    <p className="mt-1 text-sm text-ivory-100/80">
-                      {category.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
             </div>
-          </div>
-        </div>
       </div>
 
       {/* Why Choose Us */}
@@ -363,22 +327,6 @@ export default function HomePage() {
                   {item.description}
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Latest Arrivals */}
-      <section className="bg-ivory-200 py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Sample Inventory"
-            title="Explore Vehicle Options"
-            subtitle="Browse the current catalogue while our latest client inventory is being prepared."
-          />
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {latestArrivals.map((vehicle) => (
-              <VehicleCard key={vehicle.id} vehicle={vehicle} />
             ))}
           </div>
         </div>

@@ -92,21 +92,12 @@ function PageMetaManager() {
 
     const page = pageMeta[cleanPath];
 
-    const formattedPrice = vehicle
-      ? new Intl.NumberFormat('en-NG', {
-          style: 'currency',
-          currency: 'NGN',
-          maximumFractionDigits: 0,
-        }).format(vehicle.price)
-      : '';
-
     const title = vehicle
-      ? `${vehicle.year} ${vehicle.make} ${vehicle.model} for Sale in Abuja | ${siteConfig.name}`
-      : page?.title ||
-        `${siteConfig.name} — ${siteConfig.tagline}`;
+      ? `${vehicle.reference} | ${siteConfig.name}`
+      : page?.title || `${siteConfig.name} — ${siteConfig.tagline}`;
 
     const description = vehicle
-      ? `Explore the ${vehicle.year} ${vehicle.make} ${vehicle.model} priced at ${formattedPrice}. Contact ${siteConfig.fullName} in Abuja for enquiries.`
+      ? `Explore ${vehicle.reference} in the Dan'alo Automobile photo catalogue. Contact ${siteConfig.fullName} in Abuja for confirmed details, price and availability.`
       : page?.description || siteConfig.description;
 
     const ogImage = vehicle?.images[0]?.src
@@ -126,9 +117,7 @@ function PageMetaManager() {
     updateMetaTag(
       'property',
       'og:image:alt',
-      vehicle
-        ? `${vehicle.year} ${vehicle.make} ${vehicle.model}`
-        : siteConfig.fullName
+      vehicle ? vehicle.reference : siteConfig.fullName
     );
 
     // Twitter metadata

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Mail, MessageCircle, Phone } from 'lucide-react';
+import { MapPin, MessageCircle, Phone } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { buildWhatsAppUrl } from '@/utils/format';
 
@@ -10,14 +10,7 @@ const navLinks = [
   { label: 'Contact', to: '/contact' },
 ];
 
-const categoryLinks = [
-  { label: 'SUVs', to: '/cars?type=SUV' },
-  { label: 'Sedans', to: '/cars?type=Sedan' },
-  { label: 'Coupes', to: '/cars?type=Coupe' },
-  { label: 'Trucks & Pickups', to: '/cars?type=Truck' },
-  { label: 'Hatchbacks', to: '/cars?type=Hatchback' },
-  { label: 'Luxury Vehicles', to: '/cars?type=Luxury' },
-];
+const categoryLinks = [{ label: 'All Vehicles', to: '/cars' }];
 
 export default function Footer() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -71,7 +64,7 @@ export default function Footer() {
 
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-wider text-ivory-100">
-              Vehicle Categories
+              Catalogue
             </h2>
             <ul className="mt-4 space-y-2">
               {categoryLinks.map((link) => (

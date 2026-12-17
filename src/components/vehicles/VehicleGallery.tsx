@@ -33,7 +33,7 @@ export default function VehicleGallery({ vehicle }: VehicleGalleryProps) {
         ) : (
           <img
             src={current?.src}
-            alt={current?.alt || `${vehicle.make} ${vehicle.model}`}
+            alt={current?.alt || `${vehicle.reference} photograph`}
             className="h-full w-full object-cover"
             onError={() => setImageError(true)}
           />

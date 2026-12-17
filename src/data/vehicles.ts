@@ -1,340 +1,64 @@
-import type { Vehicle, VehicleType } from '@/types/vehicle';
+import type { Vehicle } from '@/types/vehicle';
 
-export const vehicleTypeCategories: {
-  type: VehicleType;
-  label: string;
-  description: string;
-  image: string;
-  alt: string;
-}[] = [
-  {
-    type: 'SUV',
-    label: 'SUVs',
-    description: 'Spacious, versatile, and ready for any terrain.',
-    image:
-      'https://images.pexels.com/photos/39029868/pexels-photo-39029868.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Luxury SUV parked in front of a modern building',
-  },
-  {
-    type: 'Sedan',
-    label: 'Sedans',
-    description: 'Comfortable and refined for everyday driving.',
-    image:
-      'https://images.pexels.com/photos/14730671/pexels-photo-14730671.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Elegant luxury sedan parked in an urban car park',
-  },
-  {
-    type: 'Coupe',
-    label: 'Coupes',
-    description: 'Sleek two-door styling with sporty character.',
-    image:
-      'https://images.pexels.com/photos/9028761/pexels-photo-9028761.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Black sports car parked in a dimly lit garage',
-  },
-  {
-    type: 'Truck',
-    label: 'Trucks & Pickups',
-    description: 'Durable and capable for work and adventure.',
-    image:
-      'https://images.pexels.com/photos/18864421/pexels-photo-18864421.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Pickup truck in an open landscape',
-  },
-  {
-    type: 'Hatchback',
-    label: 'Hatchbacks',
-    description: 'Compact, efficient, and easy to park.',
-    image:
-      'https://images.pexels.com/photos/14463716/pexels-photo-14463716.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Compact car on an urban street',
-  },
-  {
-    type: 'Luxury',
-    label: 'Luxury Vehicles',
-    description: 'Premium comfort and refined craftsmanship.',
-    image:
-      'https://images.pexels.com/photos/549362/pexels-photo-549362.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Detail of a luxury car grille and headlight',
-  },
-];
+const imagePath = (fileName: string, reference: string): { src: string; alt: string } => ({
+  src: `/images/${fileName}`,
+  alt: `${reference} photograph`,
+});
 
 export const heroImage = {
-  src: 'https://images.pexels.com/photos/20249734/pexels-photo-20249734.jpeg?auto=compress&cs=tinysrgb&w=1920',
-  alt: 'Elegant black luxury SUV in a contemporary concrete structure',
+  src: '/images/IMG-20261217-WA0095.jpg',
+  alt: 'Vehicle from the Dan\'alo Automobile catalogue',
 };
 
 export const showroomImage = {
-  src: 'https://images.pexels.com/photos/18029637/pexels-photo-18029637.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  alt: 'Row of luxury cars at an outdoor showroom',
+  src: '/images/IMG-20261217-WA0015.jpg',
+  alt: 'Vehicle from the Dan\'alo Automobile catalogue',
 };
 
 export const interiorImage = {
-  src: 'https://images.pexels.com/photos/27692895/pexels-photo-27692895.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  alt: 'Interior of a luxury car featuring steering wheel and dashboard',
+  src: '/images/IMG-20261217-WA0099.jpg',
+  alt: 'Vehicle interior from the Dan\'alo Automobile catalogue',
+};
+
+const createVehicle = (number: number, fileNames: string[]): Vehicle => {
+  const reference = `Vehicle #${String(number).padStart(3, '0')}`;
+
+  return {
+    id: String(number),
+    slug: `vehicle-${String(number).padStart(3, '0')}`,
+    reference,
+    description:
+      'This catalogue listing is available for enquiry. Contact Dan\'alo Automobile Ltd. for confirmed details, price and availability.',
+    images: fileNames.map((fileName) => imagePath(fileName, reference)),
+  };
 };
 
 export const vehicles: Vehicle[] = [
-  {
-    id: '1',
-    slug: 'mercedes-benz-gle-350-2020',
-    make: 'Mercedes-Benz',
-    model: 'GLE 350',
-    year: 2020,
-    price: 55000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'SUV',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2020 Mercedes-Benz GLE 350. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/36548466/pexels-photo-36548466.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2020 Mercedes-Benz GLE 350',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2020 Mercedes-Benz GLE 350',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'SUV',
-  },
-  {
-    id: '2',
-    slug: 'toyota-camry-2019',
-    make: 'Toyota',
-    model: 'Camry',
-    year: 2019,
-    price: 22000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'Sedan',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2019 Toyota Camry. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/27659273/pexels-photo-27659273.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2019 Toyota Camry',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2019 Toyota Camry',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'Sedan',
-  },
-  {
-    id: '3',
-    slug: 'toyota-highlander-platinum-2023',
-    make: 'Toyota',
-    model: 'Highlander Platinum',
-    year: 2023,
-    price: 29000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'SUV',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2023 Toyota Highlander Platinum. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/11558251/pexels-photo-11558251.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2023 Toyota Highlander Platinum',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2023 Toyota Highlander Platinum',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'SUV',
-  },
-  {
-    id: '4',
-    slug: 'lexus-es-350-limited-2016',
-    make: 'Lexus',
-    model: 'ES 350 Limited',
-    year: 2016,
-    price: 24000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'Sedan',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2016 Lexus ES 350 Limited. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/14730671/pexels-photo-14730671.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2016 Lexus ES 350 Limited',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2016 Lexus ES 350 Limited',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'Luxury',
-  },
-  {
-    id: '5',
-    slug: 'mercedes-benz-gle-53-amg-2020',
-    make: 'Mercedes-Benz',
-    model: 'GLE 53 AMG',
-    year: 2020,
-    price: 100000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'SUV',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2020 Mercedes-Benz GLE 53 AMG. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/20249734/pexels-photo-20249734.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2020 Mercedes-Benz GLE 53 AMG',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2020 Mercedes-Benz GLE 53 AMG',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'SUV',
-  },
-  {
-    id: '6',
-    slug: 'toyota-highlander-limited-2018',
-    make: 'Toyota',
-    model: 'Highlander Limited',
-    year: 2018,
-    price: 29000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'SUV',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2018 Toyota Highlander Limited. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/37025272/pexels-photo-37025272.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2018 Toyota Highlander Limited',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2018 Toyota Highlander Limited',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'SUV',
-  },
-  {
-    id: '7',
-    slug: 'lexus-es-350-2014',
-    make: 'Lexus',
-    model: 'ES 350',
-    year: 2014,
-    price: 18500000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'Sedan',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2014 Lexus ES 350. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/16288341/pexels-photo-16288341.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2014 Lexus ES 350',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2014 Lexus ES 350',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'Luxury',
-  },
-  {
-    id: '8',
-    slug: 'mercedes-benz-c450-2016',
-    make: 'Mercedes-Benz',
-    model: 'C450',
-    year: 2016,
-    price: 32000000,
-    mileage: 0,
-    transmission: 'Not specified',
-    fuelType: 'Not specified',
-    engineCapacity: 'Not specified',
-    bodyType: 'Sedan',
-    exteriorColor: 'Not specified',
-    interiorColor: 'Not specified',
-    condition: 'Not specified',
-    description:
-      '2016 Mercedes-Benz C450. Contact Dan\'alo Automobile Ltd. for pricing and further vehicle details.',
-    features: [],
-    images: [
-      {
-        src: 'https://images.pexels.com/photos/27258880/pexels-photo-27258880.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: '2016 Mercedes-Benz C450',
-      },
-      {
-        src: interiorImage.src,
-        alt: 'Interior of the 2016 Mercedes-Benz C450',
-      },
-    ],
-    featured: true,
-    latestArrival: true,
-    availability: 'Available',
-    type: 'Luxury',
-  },
+  createVehicle(1, ['IMG-20261217-WA0006.jpg', 'IMG-20261217-WA0007.jpg']),
+  createVehicle(2, ['IMG-20261217-WA0008.jpg']),
+  createVehicle(3, ['IMG-20261217-WA0010.jpg']),
+  createVehicle(4, ['IMG-20261217-WA0011.jpg']),
+  createVehicle(5, ['IMG-20261217-WA0013.jpg']),
+  createVehicle(6, ['IMG-20261217-WA0015.jpg']),
+  createVehicle(7, ['IMG-20261217-WA0024.jpg']),
+  createVehicle(8, ['IMG-20261217-WA0027.jpg']),
+  createVehicle(9, ['IMG-20261217-WA0029.jpg']),
+  createVehicle(10, ['IMG-20261217-WA0051.jpg']),
+  createVehicle(11, ['IMG-20261217-WA0054.jpg', 'IMG-20261217-WA0066.jpg']),
+  createVehicle(12, ['IMG-20261217-WA0067.jpg']),
+  createVehicle(13, ['IMG-20261217-WA0069.jpg']),
+  createVehicle(14, ['IMG-20261217-WA0078.jpg']),
+  createVehicle(15, ['IMG-20261217-WA0080.jpg', 'IMG-20261217-WA0082.jpg']),
+  createVehicle(16, ['IMG-20261217-WA0081.jpg']),
+  createVehicle(17, ['IMG-20261217-WA0083.jpg']),
+  createVehicle(18, ['IMG-20261217-WA0087.jpg']),
+  createVehicle(19, ['IMG-20261217-WA0089.jpg']),
+  createVehicle(20, ['IMG-20261217-WA0090.jpg']),
+  createVehicle(21, [
+    'IMG-20261217-WA0094.jpg',
+    'IMG-20261217-WA0097.jpg',
+    'IMG-20261217-WA0099.jpg',
+  ]),
+  createVehicle(22, ['IMG-20261217-WA0095.jpg', 'IMG-20261217-WA0096.jpg']),
+  createVehicle(23, ['IMG-20261217-WA0098.jpg']),
 ];

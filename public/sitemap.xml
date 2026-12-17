@@ -1,67 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Main Pages -->
-  <url>
-    <loc>/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>/about</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>/contact</loc>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Individual Vehicle Pages -->
-  <url>
-    <loc>/cars/mercedes-benz-gle-350-2020</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/toyota-camry-2019</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/toyota-highlander-platinum-2023</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/lexus-es-350-limited-2016</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/mercedes-benz-gle-53-amg-2020</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/toyota-highlander-limited-2018</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/lexus-es-350-2014</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>/cars/mercedes-benz-c450-2016</loc>
-    <priority>0.8</priority>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/about</loc><priority>0.8</priority></url>
+  <url><loc>/cars</loc><priority>0.9</priority></url>
+  <url><loc>/contact</loc><priority>0.7</priority></url>
+  <url><loc>/cars/vehicle-001</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-002</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-003</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-004</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-005</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-006</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-007</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-008</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-009</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-010</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-011</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-012</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-013</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-014</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-015</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-016</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-017</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-018</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-019</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-020</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-021</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-022</loc><priority>0.8</priority></url>
+  <url><loc>/cars/vehicle-023</loc><priority>0.8</priority></url>
 </urlset>
